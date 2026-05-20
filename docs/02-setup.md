@@ -25,10 +25,15 @@ openspec --version
 
 ### 3. Superpowers plugin の導入（Claude Code 内で実行）
 
-Claude Code のチャット欄に以下を入力する。
+Claude Code を起動し、対話的に plugin マーケットプレイスを開く:
 
 ```text
-/plugin install superpowers
+/plugin
+```
+
+リストから `superpowers` を選んでインストールする。完了後、適用するために再読み込み:
+
+```text
 /reload-plugins
 ```
 
@@ -60,7 +65,7 @@ No test files found, exiting with code 0
 
 ## ⚠️ 注意点
 
-`/plugin install superpowers` を実行した後、**`/reload-plugins` を必ず実行する**。省略すると skill が Claude Code に読み込まれず、`/superpowers:brainstorming` などのコマンドが補完に現れない。セッションをまたいで skill が消えた場合は再度 `/reload-plugins` を実行する。
+`/plugin` でインストールした後、**`/reload-plugins` を必ず実行する**。省略すると skill が Claude Code に読み込まれず、`/superpowers:brainstorming` などのコマンドが補完に現れない。セッションをまたいで skill が消えた場合は再度 `/reload-plugins` を実行する。
 
 OpenSpec は Node.js 20.19.0 未満の環境では動作しない。`node -v` の結果が `v20.19.0` より古い場合は、[nodenv](https://github.com/nodenv/nodenv) や [nvm](https://github.com/nvm-sh/nvm) などのバージョン管理ツールで Node を更新してから進む。
 
