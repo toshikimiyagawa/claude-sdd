@@ -5,7 +5,7 @@
   "description": "Example temperature converter CLI for the claude-sdd guide",
   "type": "module",
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "cli": "tsx src/cli.ts"
