@@ -51,6 +51,20 @@ flowchart TD
 
 🟦 OpenSpec 主 / 🟧 Superpowers 主 / ⬜ それ以外
 
+## change のライフサイクル
+
+```mermaid
+stateDiagram-v2
+    [*] --> Proposed: /opsx:propose
+    Proposed --> InProgress: tasks.md 着手
+    InProgress --> Verified: npm test / typecheck / validate
+    Verified --> Merged: PR レビュー → マージ
+    Merged --> Archived: /opsx:archive
+    Archived --> [*]: spec/ に delta 統合
+```
+
+archive されると change の全 artifact が `openspec/changes/archive/YYYY-MM-DD-<id>/` に移動し、`openspec/specs/` の永続仕様が更新される。
+
 ## 30 秒で要点
 
 - **できること**: Claude Code 上で「要件 → 仕様 → 実装 → 検証 → archive」を 1 ループ。次の change も同じパターンで回せる。
