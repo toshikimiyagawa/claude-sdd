@@ -1,10 +1,10 @@
-import { celsiusToFahrenheit, fahrenheitToCelsius } from './temperature.js';
+import { celsiusToFahrenheit, fahrenheitToCelsius, celsiusToKelvin, kelvinToCelsius } from './temperature.js';
 
 const args = process.argv.slice(2);
 const [valueStr, direction] = args;
 
 if (!valueStr || !direction) {
-  console.error('Usage: temp-convert <value> <c-to-f|f-to-c>');
+  console.error('Usage: temp-convert <value> <c-to-f|f-to-c|c-to-k|k-to-c>');
   process.exit(1);
 }
 
@@ -21,6 +21,12 @@ switch (direction) {
     break;
   case 'f-to-c':
     result = fahrenheitToCelsius(value);
+    break;
+  case 'c-to-k':
+    result = celsiusToKelvin(value);
+    break;
+  case 'k-to-c':
+    result = kelvinToCelsius(value);
     break;
   default:
     console.error(`Unknown direction: ${direction}`);
