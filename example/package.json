@@ -1,0 +1,19 @@
+{
+  "name": "claude-sdd-example-temperature-converter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example temperature converter CLI for the claude-sdd guide",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "cli": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  }
+}
